@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d15">
+<title>ASTERON INTERACTIVE</title>
+<style>
+:root{
+--bg:#080d15;
+--panel:#101a28;
+--blue:#69d8ff;
+--white:#f4f7fb;
+--muted:#a0afbf;
+--line:#263548;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+header{
+height:80px;padding:0 7%;display:flex;align-items:center;
+justify-content:space-between;border-bottom:1px solid var(--line);
+background:#080d15;position:sticky;top:0;z-index:10
+}
+.logo{font-size:24px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--blue)}
+.logo small{display:block;font-size:9px;letter-spacing:5px;color:var(--muted);margin-top:4px}
+nav{display:flex;gap:22px}
+nav a{font-size:12px;color:#c1ccda}
+nav a:hover{color:var(--blue)}
+.menu{display:none;background:none;border:0;color:white;font-size:27px}
+.lang{background:none;color:white;border:1px solid var(--line);padding:9px 12px}
+.hero{
+min-height:650px;display:flex;align-items:center;padding:90px 9%;
+background:radial-gradient(ellipse at 80% 50%,#164363 0%,transparent 40%),linear-gradient(120deg,#080d15,#101c2b);
+position:relative;overflow:hidden
+}
+.hero:after{
+content:"A";position:absolute;right:7%;top:5%;
+font-size:500px;font-weight:900;color:#69d8ff08
+}
+.hero-content{max-width:720px;position:relative;z-index:2}
+.kicker{font-size:12px;color:var(--blue);letter-spacing:5px;font-weight:bold}
+h1{font-size:clamp(50px,9vw,100px);line-height:1.03;margin:25px 0}
+h1 span{color:var(--blue)}
+p{color:var(--muted);line-height:1.9}
+.hero p{max-width:560px}
+.buttons{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;padding:16px 24px;background:var(--blue);color:#08111a;font-size:12px;font-weight:bold;letter-spacing:1px}
+.btn.outline{background:transparent;color:white;border:1px solid #60768c}
+.btn:hover{opacity:.8}
+.stats{display:flex;gap:45px;margin-top:75px;flex-wrap:wrap}
+.stats strong{display:block;font-size:23px}
+.stats small{font-size:10px;color:var(--muted);letter-spacing:2px}
+section{padding:90px 8%}
+.heading{font-size:clamp(30px,5vw,46px);margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:35px}
+.card{background:var(--panel);border:1px solid var(--line);padding:30px;min-height:210px;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:var(--blue)}
+.card .num{color:var(--blue);font-size:12px;letter-spacing:3px}
+.card h3{font-size:20px;margin:25px 0 12px}
+.card p{font-size:13px}
+.card a{display:inline-block;color:var(--blue);font-size:12px;margin-top:20px}
+.feature{background:linear-gradient(120deg,#14283a,#0b111b);border-block:1px solid var(--line)}
+.feature-inner{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.symbol{
+height:320px;display:grid;place-items:center;
+background:radial-gradient(circle,#1e526d,#101a28 70%);
+border:1px solid #31536a;font-size:180px;font-weight:900;color:var(--blue)
+}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.tags span{padding:11px 16px;border:1px solid var(--line);font-size:11px}
+.cta{text-align:center;background:#111c2a}
+.cta p{margin:15px auto 25px;max-width:550px}
+footer{padding:35px 8%;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+@media(max-width:850px){
+nav{display:none;position:absolute;top:79px;left:0;width:100%;padding:25px;background:#101a28;flex-direction:column}
+nav.open{display:flex}
+.menu{display:block}
+.grid{grid-template-columns:1fr 1fr}
+.feature-inner{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+header{padding:0 5%}
+.hero{padding:80px 7%;min-height:590px}
+.hero:after{font-size:280px;top:180px}
+section{padding:70px 7%}
+.grid{grid-template-columns:1fr}
+.symbol{height:230px;font-size:130px}
+.stats{gap:25px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<a href="#home" class="logo">ASTERON<span>.</span><small>INTERACTIVE</small></a>
+<button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+<nav>
+<a href="#home">HOME</a>
+<a href="#company">COMPANY</a>
+<a href="#games">GAMES</a>
+<a href="#studios">STUDIOS</a>
+<a href="#publishing">PUBLISHING</a>
+<a href="#technology">TECHNOLOGY</a>
+<a href="#developers">DEVELOPERS</a>
+</nav>
+<button class="lang" onclick="toggleLang()">EN / AR</button>
+</header>
+
+<main>
+<div class="hero" id="home">
+<div class="hero-content">
+<div class="kicker">INDEPENDENT VISION · GLOBAL AMBITION</div>
+<h1>WE BUILD<br><span>WORLDS.</span></h1>
+<p>ASTERON Interactive is a global game development and publishing vision. We create original games, develop innovative technology and support ambitious developers.</p>
+<div class="buttons">
+<a class="btn" href="#games">EXPLORE GAMES</a>
+<a class="btn outline" href="#company">DISCOVER ASTERON</a>
+</div>
+<div class="stats">
+<div><strong>01</strong><small>DEVELOPMENT</small></div>
+<div><strong>02</strong><small>PUBLISHING</small></div>
+<div><strong>03</strong><small>TECHNOLOGY</small></div>
+</div>
+</div>
+</div>
+
+<section id="company">
+<div class="kicker">WHO WE ARE</div>
+<h2 class="heading">BUILT TO CREATE.</h2>
+<p>Our vision is to build an innovative company in the interactive entertainment industry.</p>
+<div class="grid">
+<div class="card"><div class="num">01 / VISION</div><h3>Our Vision</h3><p>Creating extraordinary digital experiences for players around the world.</p></div>
+<div class="card"><div class="num">02 / MISSION</div><h3>Our Mission</h3><p>Combining creativity, engineering and technology to bring ideas to life.</p></div>
+<div class="card"><div class="num">03 / VALUES</div><h3>Our Values</h3><p>Originality, quality, innovation and collaboration.</p></div>
+</div>
+</section>
+
+<section id="games">
+<div class="kicker">OUR PORTFOLIO</div>
+<h2 class="heading">GAMES & EXPERIENCES.</h2>
+<p>Discover our original projects and future releases.</p>
+<div class="grid">
+<div class="card"><div class="num">GAME 001</div><h3>Original Games</h3><p>Games developed and owned by ASTERON Interactive.</p><a href="#contact">COMING SOON →</a></div>
+<div class="card"><div class="num">GAME 002</div><h3>Upcoming Projects</h3><p>New worlds and interactive experiences in development.</p><a href="#contact">COMING SOON →</a></div>
+<div class="card"><div class="num">GAME 003</div><h3>Published Games</h3><p>Games from our external development partners.</p><a href="#publishing">LEARN MORE →</a></div>
+</div>
+</section>
+
+<section class="feature" id="studios">
+<div class="feature-inner">
+<div>
+<div class="kicker">INTERNAL DEVELOPMENT</div>
+<h2 class="heading">ASTERON STUDIOS.</h2>
+<p>Our development division creates original games, characters, worlds and advanced gameplay systems.</p>
+<div class="tags"><span>PC</span><span>PLAYSTATION</span><span>XBOX</span><span>ANDROID</span></div>
+</div>
+<div class="symbol">A</div>
+</div>
+</section>
+
+<section id="publishing">
+<div class="kicker">GLOBAL PUBLISHING</div>
+<h2 class="heading">YOUR GAME. OUR PARTNERSHIP.</h2>
+<p>We welcome independent developers and studios with ambitious projects.</p>
+<div class="grid">
+<div class="card"><div class="num">01</div><h3>Submit Your Game</h3><p>Introduce your project to our publishing team.</p></div>
+<div class="card"><div class="num">02</div><h3>Project Evaluation</h3><p>Our team reviews submitted projects.</p></div>
+<div class="card"><div class="num">03</div><h3>Publishing</h3><p>Selected projects can pursue a publishing partnership.</p></div>
+</div>
+</section>
+
+<section id="technology">
+<div class="kicker">RESEARCH & ENGINEERING</div>
+<h2 class="heading">ASTERON TECHNOLOGY.</h2>
+<p>Technology and engineering for the next generation of interactive entertainment.</p>
+<div class="grid">
+<div class="card"><h3>Game Engineering</h3><p>Gameplay systems and advanced programming.</p></div>
+<div class="card"><h3>3D Development</h3><p>Characters, environments and digital worlds.</p></div>
+<div class="card"><h3>Innovation</h3><p>Research and development of new technologies.</p></div>
+</div>
+</section>
+
+<section id="developers">
+<div class="kicker">DEVELOPER RELATIONS</div>
+<h2 class="heading">LET'S BUILD TOGETHER.</h2>
+<p>Are you a developer or a game studio? We want to hear about your project.</p>
+<a class="btn" href="#contact" style="margin-top:25px">CONTACT PUBLISHING</a>
+</section>
+
+<div class="cta" id="contact">
+<div class="kicker">THE FUTURE IS INTERACTIVE</div>
+<h2 class="heading">CREATE WHAT'S NEXT.</h2>
+<p>Game Development · Publishing · Technology</p>
+<a class="btn" href="mailto:contact@example.com">CONTACT US</a>
+</div>
+</main>
+
+<footer>
+<strong>ASTERON INTERACTIVE</strong>
+<span>GAME DEVELOPMENT · PUBLISHING · TECHNOLOGY</span>
+<span>© 2026 ASTERON. ALL RIGHTS RESERVED.</span>
+</footer>
+
+<script>
+let arabic=false;
+function toggleLang(){
+arabic=!arabic;
+document.documentElement.lang=arabic?'ar':'en';
+document.documentElement.dir=arabic?'rtl':'ltr';
+document.querySelector('.hero-content .kicker').textContent=arabic?'رؤية مستقلة · طموح عالمي':'INDEPENDENT VISION · GLOBAL AMBITION';
+document.querySelector('.hero-content h1').innerHTML=arabic?'نحن نبني<br><span>عوالم جديدة.</span>':'WE BUILD<br><span>WORLDS.</span>';
+document.querySelector('.hero-content p').textContent=arabic?'ASTERON Interactive شركة متخصصة في تطوير ونشر الألعاب والتكنولوجيا ودعم المطورين حول العالم.':'ASTERON Interactive is a global game development and publishing vision. We create original games, develop innovative technology and support ambitious developers.';
+}
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav').classList.remove('open')));
+</script>
+</body>
+</html>
